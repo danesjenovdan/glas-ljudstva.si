@@ -9,7 +9,7 @@ resources:
 images:
 - name: glas-ljudstva
   newName: rg.fr-par.scw.cloud/djnd/glas-ljudstva
-  newTag: 'b2828d5a70f3b54c81f911b0a48b1b18ac8af8da'
+  newTag: 'fb0212bca9e1ae6765e8d0274218274cd905ea14'
 - name: glas-ljudstva-staging
   newName: rg.fr-par.scw.cloud/djnd/glas-ljudstva-staging
-  newTag: 'b2828d5a70f3b54c81f911b0a48b1b18ac8af8da'
+  newTag: 'fb0212bca9e1ae6765e8d0274218274cd905ea14'
