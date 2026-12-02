@@ -4,6 +4,33 @@
 {% for sidebarlink in landing_page.sidebarlink_set.all %}
   {% if sidebarlink.icon == 'box-title' %}
   <h2 class="monitoring-legend">{{ sidebarlink.title }}</h2>
+  {% elif sidebarlink.icon == 'newsletter-form' %}
+  <div class="monitoring-link {% if sidebarlink.red %}monitoring-link--red{% endif %}">
+    <div class="monitoring-icon">
+      <img src="{% static "svg/noun-newsletter-3833433.svg" %}" alt="">
+    </div>
+    <div class="monitoring-content">
+      <p>
+        Za začetek nam zaupaj svoj e-naslov in ostani na tekočem z dogajanjem.
+      </p>
+      <p class="subscribe-disclaimer">
+        S klikom na »Pridruži se« soglašate, da <a href="https://danesjenovdan.si/" target="_blank">Danes je nov dan</a>
+        v imenu iniciative Glas ljudstva vaš e-naslov uporablja za pošiljanje Glas ljudstva novic. Od prejemanja
+        e-sporočil se lahko kadarkoli odjavite s klikom na povezavo za odjavo v prejetem sporočilu. Več informacij
+        najdete v <a href="{{ landing_page.privacy_policy_url }}" target="_blank">Politiki zasebnosti</a>.
+      </p>
+      <form class="subscribe-form" onsubmit="return false;">
+        <label for="subscribe-email">
+          Vpiši svoj e-naslov
+          <input type="email" id="subscribe-email" required />
+        </label>
+        <button id="subscribe-submit" type="submit">
+          <span>Pridruži se</span>
+          <img src="{% static "svg/noun-right-arrow-1086470-white.svg" %}" class="inline-icon" alt="">
+        </button>
+      </form>
+    </div>
+  </div>
   {% else %}
   <a href="{{ sidebarlink.url|to_absolute_link }}" {% if sidebarlink.url|is_external_link %}target="_blank"{% endif %} class="monitoring-link {% if sidebarlink.red %}monitoring-link--red{% endif %}">
     <div class="monitoring-icon">
@@ -18,7 +45,7 @@
       {% endif %}
     </div>
     <div class="monitoring-content">
-      <h3 class="monitoring-title">{{ sidebarlink.title }}<img src="{% static "svg/noun-right-arrow-1086470.svg" %}" class="inline-icon" alt=""></h3>
+      {% if sidebarlink.title %}<h3 class="monitoring-title">{{ sidebarlink.title }}<img src="{% static "svg/noun-right-arrow-1086470.svg" %}" class="inline-icon" alt=""></h3>{% endif %}
       <p>{{ sidebarlink.description }}</p>
     </div>
   </a>
