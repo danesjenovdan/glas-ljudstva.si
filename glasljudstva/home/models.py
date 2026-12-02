@@ -13,6 +13,7 @@ class IconChoices(models.TextChoices):
     HANDSHAKE = "handshake", "Dokument"
     SUPPORT = "support", "Podpora"
     EMAIL = "email", "E-pošta"
+    NEWSLETTER_FORM = "newsletter-form", "Newsletter obrazec"
 
 
 class SideBarLink(OrderableModel):
@@ -34,6 +35,8 @@ class SideBarLink(OrderableModel):
     )
     title = models.CharField(
         max_length=100,
+        blank=True,
+        null=True,
         verbose_name="Naslov",
     )
     description = models.CharField(
@@ -50,7 +53,7 @@ class SideBarLink(OrderableModel):
     )
 
     def __str__(self):
-        return self.title
+        return f"{self.icon} - {self.title}"
 
     class Meta(OrderableModel.Meta):
         verbose_name = "Povezava v stranski vrstici"
